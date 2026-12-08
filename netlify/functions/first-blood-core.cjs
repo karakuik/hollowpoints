@@ -136,11 +136,19 @@ function mergeRecords(existing, incoming) {
       wasFirstDeath: Boolean(previous.wasFirstDeath || participant.wasFirstDeath),
       pentakills: Math.max(Number(previous.pentakills || 0), Number(participant.pentakills || 0)),
       kills: previous.kills == null && participant.kills == null ? null : Math.max(Number(previous.kills || 0), Number(participant.kills || 0)),
+      won: typeof participant.won === 'boolean' ? participant.won : typeof previous.won === 'boolean' ? previous.won : null,
       augments: (participant.augments?.length || 0) >= (previous.augments?.length || 0) ? participant.augments : previous.augments,
       isLocalPlayer: false,
     })
   }
-  return { ...older, ...newer, id: String(incoming.id), participants: [...players.values()] }
+  return {
+    ...older,
+    ...newer,
+    id: String(incoming.id),
+    win: typeof newer.win === 'boolean' ? newer.win : typeof older.win === 'boolean' ? older.win : null,
+    winningTeam: newer.winningTeam || older.winningTeam || null,
+    participants: [...players.values()],
+  }
 }
 
 async function takeRateLimit(db, bucket, maximum, windowSeconds) {

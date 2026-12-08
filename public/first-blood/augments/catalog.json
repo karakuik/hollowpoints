@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-09-09T05:41:45.002Z",
+  "generatedAt": "2026-12-08T06:44:05.590Z",
   "mode": "KIWI",
-  "count": 222,
+  "count": 243,
   "augments": [
     {
       "id": 1001,
@@ -275,20 +275,6 @@
       "name": "Outlaw's Grit",
       "rarity": "kGold",
       "icon": "1063.png"
-    },
-    {
-      "id": 1064,
-      "augmentNameId": "ARAM_Perseverance",
-      "name": "Perseverance",
-      "rarity": "kGold",
-      "icon": "1064.png"
-    },
-    {
-      "id": 1066,
-      "augmentNameId": "ARAM_QuantumComputing",
-      "name": "Quantum Computing",
-      "rarity": "kPrismatic",
-      "icon": "1066.png"
     },
     {
       "id": 1067,
@@ -634,13 +620,6 @@
       "icon": "1214.png"
     },
     {
-      "id": 1220,
-      "augmentNameId": "ARAM_FanTheHammer",
-      "name": "Fan The Hammer",
-      "rarity": "kPrismatic",
-      "icon": "1220.png"
-    },
-    {
       "id": 1225,
       "augmentNameId": "ARAM_DualWield",
       "name": "Dual Wield",
@@ -688,6 +667,13 @@
       "name": "FireFox",
       "rarity": "kSilver",
       "icon": "1308.png"
+    },
+    {
+      "id": 1310,
+      "augmentNameId": "ARAM_ClownCollege",
+      "name": "Clown College",
+      "rarity": "kPrismatic",
+      "icon": "1310.png"
     },
     {
       "id": 1311,
@@ -767,13 +753,6 @@
       "icon": "1326.png"
     },
     {
-      "id": 1327,
-      "augmentNameId": "Adamant",
-      "name": "Adamant",
-      "rarity": "kSilver",
-      "icon": "1327.png"
-    },
-    {
       "id": 1328,
       "augmentNameId": "CriticalRhythm",
       "name": "Critical Rhythm",
@@ -807,13 +786,6 @@
       "name": "Escape Plan",
       "rarity": "kSilver",
       "icon": "1333.png"
-    },
-    {
-      "id": 1334,
-      "augmentNameId": "SnowballUpgrade",
-      "name": "Snowball Upgrade",
-      "rarity": "kGold",
-      "icon": "1334.png"
     },
     {
       "id": 1335,
@@ -851,20 +823,6 @@
       "icon": "1344.png"
     },
     {
-      "id": 1345,
-      "augmentNameId": "ARAM_SpiritualPurification",
-      "name": "Spiritual Purification",
-      "rarity": "kGold",
-      "icon": "1345.png"
-    },
-    {
-      "id": 1346,
-      "augmentNameId": "Vampirism",
-      "name": "Vampirism",
-      "rarity": "kGold",
-      "icon": "1346.png"
-    },
-    {
       "id": 1347,
       "augmentNameId": "Poltergeist",
       "name": "Poltergeist",
@@ -891,13 +849,6 @@
       "name": "Tank Engine",
       "rarity": "kGold",
       "icon": "1353.png"
-    },
-    {
-      "id": 1356,
-      "augmentNameId": "CriticalMissile",
-      "name": "Critical Missile",
-      "rarity": "kGold",
-      "icon": "1356.png"
     },
     {
       "id": 1358,
@@ -1061,20 +1012,6 @@
       "icon": "2005.png"
     },
     {
-      "id": 2006,
-      "augmentNameId": "ARAM_Dropkick",
-      "name": "Dropkick",
-      "rarity": "kPrismatic",
-      "icon": "2006.png"
-    },
-    {
-      "id": 2007,
-      "augmentNameId": "ARAM_LittleDevil",
-      "name": "Devil on Your Shoulder",
-      "rarity": "kPrismatic",
-      "icon": "2007.png"
-    },
-    {
       "id": 2009,
       "augmentNameId": "ARAM_Zealot",
       "name": "Zealot",
@@ -1103,25 +1040,11 @@
       "icon": "2018.png"
     },
     {
-      "id": 2024,
-      "augmentNameId": "CritNCast",
-      "name": "Crit 'n Cast",
-      "rarity": "kSilver",
-      "icon": "2024.png"
-    },
-    {
       "id": 2026,
       "augmentNameId": "KillSecured",
       "name": "Kill Secured",
       "rarity": "kSilver",
       "icon": "2026.png"
-    },
-    {
-      "id": 2031,
-      "augmentNameId": "ARAM_DropBear",
-      "name": "DropBear",
-      "rarity": "kPrismatic",
-      "icon": "2031.png"
     },
     {
       "id": 2032,
@@ -1131,32 +1054,11 @@
       "icon": "2032.png"
     },
     {
-      "id": 2034,
-      "augmentNameId": "SharkTempest",
-      "name": "Shark Tempest",
-      "rarity": "kGold",
-      "icon": "2034.png"
-    },
-    {
-      "id": 2042,
-      "augmentNameId": "BrushPower",
-      "name": "Hide on Bush",
-      "rarity": "kGold",
-      "icon": "2042.png"
-    },
-    {
       "id": 2043,
       "augmentNameId": "NatureIsHealing",
       "name": "Nature is Healing",
       "rarity": "kGold",
       "icon": "2043.png"
-    },
-    {
-      "id": 2046,
-      "augmentNameId": "PoroCharge_Active",
-      "name": "Poro Stampede",
-      "rarity": "kPrismatic",
-      "icon": "2046.png"
     },
     {
       "id": 2054,
@@ -1178,13 +1080,6 @@
       "name": "Echo Cast",
       "rarity": "kPrismatic",
       "icon": "2062.png"
-    },
-    {
-      "id": 2063,
-      "augmentNameId": "DimensionShift_Active",
-      "name": "Dimension Shift",
-      "rarity": "kPrismatic",
-      "icon": "2063.png"
     },
     {
       "id": 2064,
@@ -1243,13 +1138,6 @@
       "icon": "2080.png"
     },
     {
-      "id": 2082,
-      "augmentNameId": "Equilibrium",
-      "name": "Our Healing",
-      "rarity": "kGold",
-      "icon": "2082.png"
-    },
-    {
       "id": 2083,
       "augmentNameId": "BurstingTeeth",
       "name": "Tooth Fairy",
@@ -1271,13 +1159,6 @@
       "icon": "2088.png"
     },
     {
-      "id": 2089,
-      "augmentNameId": "ARAM_YowchMyCoins",
-      "name": "Yowch, My Coins!",
-      "rarity": "kGold",
-      "icon": "2089.png"
-    },
-    {
       "id": 2091,
       "augmentNameId": "EndlessDecimation",
       "name": "Endless Decimation",
@@ -1285,25 +1166,11 @@
       "icon": "2091.png"
     },
     {
-      "id": 2095,
-      "augmentNameId": "ARAM_HighRoller",
-      "name": "High Roller",
-      "rarity": "kPrismatic",
-      "icon": "2095.png"
-    },
-    {
       "id": 2096,
       "augmentNameId": "LittleExtraHelp",
       "name": "Lil' Extra Help",
       "rarity": "kGold",
       "icon": "2096.png"
-    },
-    {
-      "id": 2097,
-      "augmentNameId": "VoidDash",
-      "name": "Void Dash",
-      "rarity": "kGold",
-      "icon": "2097.png"
     },
     {
       "id": 2098,
@@ -1355,13 +1222,6 @@
       "icon": "2107.png"
     },
     {
-      "id": 2108,
-      "augmentNameId": "SupportMain",
-      "name": "Support Main",
-      "rarity": "kSilver",
-      "icon": "2108.png"
-    },
-    {
       "id": 2109,
       "augmentNameId": "SnapBack",
       "name": "Snap Back",
@@ -1388,13 +1248,6 @@
       "name": "Pursuit of Power",
       "rarity": "kGold",
       "icon": "2116.png"
-    },
-    {
-      "id": 2118,
-      "augmentNameId": "SkipTheBasics",
-      "name": "Ult Bot",
-      "rarity": "kPrismatic",
-      "icon": "2118.png"
     },
     {
       "id": 2119,
@@ -1432,13 +1285,6 @@
       "icon": "2127.png"
     },
     {
-      "id": 2128,
-      "augmentNameId": "BloodMoneyBurn",
-      "name": "Combusting Interest",
-      "rarity": "kGold",
-      "icon": "2128.png"
-    },
-    {
       "id": 2129,
       "augmentNameId": "Terraind",
       "name": "Terrain'd",
@@ -1467,13 +1313,6 @@
       "icon": "2133.png"
     },
     {
-      "id": 2134,
-      "augmentNameId": "SurgeField",
-      "name": "Surge Field",
-      "rarity": "kPrismatic",
-      "icon": "2134.png"
-    },
-    {
       "id": 2135,
       "augmentNameId": "Overkill",
       "name": "Pin Cushion",
@@ -1486,13 +1325,6 @@
       "name": "Trusty Weapon",
       "rarity": "kSilver",
       "icon": "2136.png"
-    },
-    {
-      "id": 2137,
-      "augmentNameId": "PatOnTheBack",
-      "name": "Pat On The Back",
-      "rarity": "kGold",
-      "icon": "2137.png"
     },
     {
       "id": 2138,
@@ -1537,18 +1369,333 @@
       "icon": "2144.png"
     },
     {
-      "id": 2148,
-      "augmentNameId": "DoubleStrike",
-      "name": "Double Strike",
-      "rarity": "kSilver",
-      "icon": "2148.png"
-    },
-    {
       "id": 2157,
       "augmentNameId": "Upgrade_DeathDance",
       "name": "Upgrade Death's Dance",
       "rarity": "kSilver",
       "icon": "2157.png"
+    },
+    {
+      "id": 3004,
+      "augmentNameId": "GetJinxed",
+      "name": "Get Jinxed",
+      "rarity": "kGold",
+      "icon": "3004.png"
+    },
+    {
+      "id": 3016,
+      "augmentNameId": "ThirdTimesTheHarm",
+      "name": "Third Times the Harm",
+      "rarity": "kPrismatic",
+      "icon": "3016.png"
+    },
+    {
+      "id": 3018,
+      "augmentNameId": "BigShot",
+      "name": "Big Shot",
+      "rarity": "kPrismatic",
+      "icon": "3018.png"
+    },
+    {
+      "id": 3025,
+      "augmentNameId": "Sound_Barrier",
+      "name": "Sound Barrier",
+      "rarity": "kSilver",
+      "icon": "3025.png"
+    },
+    {
+      "id": 3036,
+      "augmentNameId": "DoubleTime",
+      "name": "Double Time",
+      "rarity": "kGold",
+      "icon": "3036.png"
+    },
+    {
+      "id": 3039,
+      "augmentNameId": "Salvation",
+      "name": "Salvation",
+      "rarity": "kGold",
+      "icon": "3039.png"
+    },
+    {
+      "id": 3048,
+      "augmentNameId": "BouncingBees",
+      "name": "Bouncing Bees",
+      "rarity": "kPrismatic",
+      "icon": "3048.png"
+    },
+    {
+      "id": 3049,
+      "augmentNameId": "ArmoredImpact",
+      "name": "Armored Impact",
+      "rarity": "kGold",
+      "icon": "3049.png"
+    },
+    {
+      "id": 3051,
+      "augmentNameId": "BlueBarrier",
+      "name": "Blue Barrier",
+      "rarity": "kSilver",
+      "icon": "3051.png"
+    },
+    {
+      "id": 3052,
+      "augmentNameId": "HandsOffTheTalent",
+      "name": "Hands off the Talent",
+      "rarity": "kSilver",
+      "icon": "3052.png"
+    },
+    {
+      "id": 3053,
+      "augmentNameId": "MoshMonster",
+      "name": "Mosh Monster",
+      "rarity": "kPrismatic",
+      "icon": "3053.png"
+    },
+    {
+      "id": 3055,
+      "augmentNameId": "UltimateRecursion",
+      "name": "Ultimate Recursion",
+      "rarity": "kSilver",
+      "icon": "3055.png"
+    },
+    {
+      "id": 3058,
+      "augmentNameId": "TickleMonster",
+      "name": "Tickle Monster",
+      "rarity": "kGold",
+      "icon": "3058.png"
+    },
+    {
+      "id": 3059,
+      "augmentNameId": "NoManaNoProblem",
+      "name": "No Mana, No Problem",
+      "rarity": "kSilver",
+      "icon": "3059.png"
+    },
+    {
+      "id": 3060,
+      "augmentNameId": "OneHitWonder",
+      "name": "One Hit Wonder",
+      "rarity": "kGold",
+      "icon": "3060.png"
+    },
+    {
+      "id": 3063,
+      "augmentNameId": "GiftoftheDrowned",
+      "name": "Gift of the Drowned",
+      "rarity": "kSilver",
+      "icon": "3063.png"
+    },
+    {
+      "id": 3071,
+      "augmentNameId": "BrassBlast",
+      "name": "Brass Blast",
+      "rarity": "kGold",
+      "icon": "3071.png"
+    },
+    {
+      "id": 3075,
+      "augmentNameId": "Recoil",
+      "name": "Recoil",
+      "rarity": "kGold",
+      "icon": "3075.png"
+    },
+    {
+      "id": 3078,
+      "augmentNameId": "TheBoomAndTheBass",
+      "name": "The Boom and the Bass",
+      "rarity": "kGold",
+      "icon": "3078.png"
+    },
+    {
+      "id": 3079,
+      "augmentNameId": "Totentanz",
+      "name": "Totentanz",
+      "rarity": "kPrismatic",
+      "icon": "3079.png"
+    },
+    {
+      "id": 3081,
+      "augmentNameId": "WeaponOfDestiny",
+      "name": "Weapon of Destiny",
+      "rarity": "kGold",
+      "icon": "3081.png"
+    },
+    {
+      "id": 3085,
+      "augmentNameId": "FlowOfSpirit",
+      "name": "Flow of Spirit",
+      "rarity": "kSilver",
+      "icon": "3085.png"
+    },
+    {
+      "id": 3086,
+      "augmentNameId": "BEES",
+      "name": "BEES!!!",
+      "rarity": "kGold",
+      "icon": "3086.png"
+    },
+    {
+      "id": 3088,
+      "augmentNameId": "CrimsonCobalt",
+      "name": "CRIMSON COBALT",
+      "rarity": "kGold",
+      "icon": "3088.png"
+    },
+    {
+      "id": 3094,
+      "augmentNameId": "LichBrain",
+      "name": "Lich Brain",
+      "rarity": "kSilver",
+      "icon": "3094.png"
+    },
+    {
+      "id": 3116,
+      "augmentNameId": "TakeemDownDownDown",
+      "name": "Take'em Down Down Down",
+      "rarity": "kGold",
+      "icon": "3116.png"
+    },
+    {
+      "id": 3118,
+      "augmentNameId": "ArcaneAxiom",
+      "name": "Arcane Axiom",
+      "rarity": "kGold",
+      "icon": "3118.png"
+    },
+    {
+      "id": 3121,
+      "augmentNameId": "Fruitify",
+      "name": "Fruitify",
+      "rarity": "kSilver",
+      "icon": "3121.png"
+    },
+    {
+      "id": 3123,
+      "augmentNameId": "JeweledBracelet",
+      "name": "Jeweled Bracelet",
+      "rarity": "kGold",
+      "icon": "3123.png"
+    },
+    {
+      "id": 3129,
+      "augmentNameId": "SapMagic",
+      "name": "Sap Magic",
+      "rarity": "kGold",
+      "icon": "3129.png"
+    },
+    {
+      "id": 3131,
+      "augmentNameId": "StillHere",
+      "name": "Still Here",
+      "rarity": "kGold",
+      "icon": "3131.png"
+    },
+    {
+      "id": 3132,
+      "augmentNameId": "HeavyIsTheCrown",
+      "name": "Heavy Is The Crown",
+      "rarity": "kGold",
+      "icon": "3132.png"
+    },
+    {
+      "id": 3134,
+      "augmentNameId": "LonelyWarrior",
+      "name": "Lonely Warrior",
+      "rarity": "kSilver",
+      "icon": "3134.png"
+    },
+    {
+      "id": 3149,
+      "augmentNameId": "GroupHug",
+      "name": "Group Hug",
+      "rarity": "kPrismatic",
+      "icon": "3149.png"
+    },
+    {
+      "id": 3150,
+      "augmentNameId": "Upgrade_Stormsurge",
+      "name": "Upgrade Stormsurge",
+      "rarity": "kGold",
+      "icon": "3150.png"
+    },
+    {
+      "id": 3159,
+      "augmentNameId": "RISE",
+      "name": "RISE",
+      "rarity": "kPrismatic",
+      "icon": "3159.png"
+    },
+    {
+      "id": 3163,
+      "augmentNameId": "EnchantingButterflies",
+      "name": "Enchanting Butterflies",
+      "rarity": "kGold",
+      "icon": "3163.png"
+    },
+    {
+      "id": 3170,
+      "augmentNameId": "GoH_PentakillAug_Q",
+      "name": "HEAVY",
+      "rarity": "kGold",
+      "icon": "3170.png"
+    },
+    {
+      "id": 3171,
+      "augmentNameId": "GoH_PentakillAug_W",
+      "name": "POWER",
+      "rarity": "kGold",
+      "icon": "3171.png"
+    },
+    {
+      "id": 3172,
+      "augmentNameId": "GoH_PentakillAug_E",
+      "name": "THRASH",
+      "rarity": "kGold",
+      "icon": "3172.png"
+    },
+    {
+      "id": 3173,
+      "augmentNameId": "GoH_PentakillAug_R",
+      "name": "DOOM",
+      "rarity": "kGold",
+      "icon": "3173.png"
+    },
+    {
+      "id": 3176,
+      "augmentNameId": "GoH_PentakillAug_Generic",
+      "name": "   ",
+      "rarity": "kGold",
+      "icon": "3176.png"
+    },
+    {
+      "id": 3262,
+      "augmentNameId": "ARAM_SlimeTime",
+      "name": "Slime Time",
+      "rarity": "kSilver",
+      "icon": "3262.png"
+    },
+    {
+      "id": 3263,
+      "augmentNameId": "SteadfastPresence",
+      "name": "Steadfaster Presence",
+      "rarity": "kGold",
+      "icon": "3263.png"
+    },
+    {
+      "id": 3264,
+      "augmentNameId": "MysticGuard",
+      "name": "Mystic Guard",
+      "rarity": "kSilver",
+      "icon": "3264.png"
+    },
+    {
+      "id": 3265,
+      "augmentNameId": "Fortified",
+      "name": "Fortified",
+      "rarity": "kSilver",
+      "icon": "3265.png"
     },
     {
       "id": 12317,

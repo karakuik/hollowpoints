@@ -68,3 +68,18 @@ test('duplicate perspectives keep the highest counters and advanced snapshot', (
   assert.equal(merged.participants.find(player => player.name === 'Clemont#NA1').kills, 9)
   assert.equal(merged.participants.find(player => player.name === 'Eriseths#NA1').augments[0].id, 1154)
 })
+test('merge preserves captured win/loss outcomes even when a later snapshot missed GameEnd', () => {
+  const withOutcome = record({
+    win:true, winningTeam:'ORDER', liveData:{ gameTime:890 },
+    participants:record().participants.map((player, index) => ({ ...player, won:index === 0 })),
+  })
+  const missingOutcome = record({
+    win:null, winningTeam:null, liveData:{ gameTime:900 },
+    participants:record().participants.map(player => ({ ...player, won:null })),
+  })
+  const merged = mergeRecords(withOutcome, missingOutcome)
+  assert.equal(merged.win, true)
+  assert.equal(merged.winningTeam, 'ORDER')
+  assert.equal(merged.participants.find(player => player.name === 'Eriseths#NA1').won, true)
+  assert.equal(merged.participants.find(player => player.name === 'Clemont#NA1').won, false)
+})
