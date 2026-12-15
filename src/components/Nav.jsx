@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTheme, THEMES } from '../lib/theme'
 
 // Add new projects here — they'll appear in the nav dropdown automatically
@@ -8,6 +8,14 @@ const PROJECT_LINKS = [
   { to: '/team-builder',  label: 'GSC Team Builder' },
   { to: '/wow',           label: 'WoW Trackers' },
   { to: '/first-blood',   label: 'First Blood' },
+]
+
+const TOP_LINKS = [
+  { to: '/blog',      label: 'Blog' },
+  { to: '/recipes',   label: 'Recipes' },
+  { to: '/now',       label: 'Now' },
+  { to: '/guestbook', label: 'Guestbook' },
+  { to: '/about',     label: 'About' },
 ]
 
 function ThemeSwitcher() {
@@ -27,7 +35,7 @@ function ThemeSwitcher() {
       <button
         onClick={() => setOpen(o => !o)}
         title="Switch theme"
-        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
+        className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
           open ? 'text-hp-accent' : 'text-hp-muted hover:text-hp-text'
         }`}
       >
@@ -68,27 +76,36 @@ function ThemeSwitcher() {
 }
 
 export default function Nav() {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
+
+  const desktopLinkClass = ({ isActive }) =>
+    `px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
+      isActive ? 'text-hp-accent' : 'text-hp-muted hover:text-hp-text'
+    }`
+
+  const mobileLinkClass = ({ isActive }) =>
+    `block px-3 py-2 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
+      isActive ? 'text-hp-accent bg-hp-elevated' : 'text-hp-muted hover:text-hp-text hover:bg-hp-elevated'
+    }`
+
   return (
     <header className="bg-hp-surface border-b border-hp-border sticky top-0 z-50">
-      <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
         <Link
           to="/"
-          className="font-bold text-base tracking-tight text-hp-text hover:text-white transition-colors"
+          className="font-bold text-base tracking-tight text-hp-text hover:text-white transition-colors shrink-0"
         >
           HOLLOWPOINTS<span className="text-hp-accent">.GG</span>
         </Link>
 
-        <nav className="flex items-center gap-1">
-          <NavLink
-            to="/blog"
-            className={({ isActive }) =>
-              `px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
-                isActive ? 'text-hp-accent' : 'text-hp-muted hover:text-hp-text'
-              }`
-            }
-          >
-            Blog
-          </NavLink>
+        {/* Desktop navigation */}
+        <nav className="hidden md:flex items-center gap-1">
+          <NavLink to="/blog" className={desktopLinkClass}>Blog</NavLink>
 
           {/* Projects — clickable link + hover dropdown */}
           <div className="relative group">
@@ -122,53 +139,58 @@ export default function Nav() {
             </div>
           </div>
 
-          <NavLink
-            to="/recipes"
-            className={({ isActive }) =>
-              `px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
-                isActive ? 'text-hp-accent' : 'text-hp-muted hover:text-hp-text'
-              }`
-            }
-          >
-            Recipes
-          </NavLink>
-
-          <NavLink
-            to="/now"
-            className={({ isActive }) =>
-              `px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
-                isActive ? 'text-hp-accent' : 'text-hp-muted hover:text-hp-text'
-              }`
-            }
-          >
-            Now
-          </NavLink>
-
-          <NavLink
-            to="/guestbook"
-            className={({ isActive }) =>
-              `px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
-                isActive ? 'text-hp-accent' : 'text-hp-muted hover:text-hp-text'
-              }`
-            }
-          >
-            Guestbook
-          </NavLink>
-
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              `px-3 py-1.5 text-xs font-semibold uppercase tracking-widest rounded transition-colors ${
-                isActive ? 'text-hp-accent' : 'text-hp-muted hover:text-hp-text'
-              }`
-            }
-          >
-            About
-          </NavLink>
+          <NavLink to="/recipes" className={desktopLinkClass}>Recipes</NavLink>
+          <NavLink to="/now" className={desktopLinkClass}>Now</NavLink>
+          <NavLink to="/guestbook" className={desktopLinkClass}>Guestbook</NavLink>
+          <NavLink to="/about" className={desktopLinkClass}>About</NavLink>
 
           <ThemeSwitcher />
         </nav>
+
+        {/* Mobile controls */}
+        <div className="flex md:hidden items-center gap-1">
+          <ThemeSwitcher />
+          <button
+            type="button"
+            onClick={() => setMobileOpen(o => !o)}
+            aria-expanded={mobileOpen}
+            aria-label="Toggle navigation menu"
+            className="p-2 rounded text-hp-muted hover:text-hp-text hover:bg-hp-elevated transition-colors"
+          >
+            {mobileOpen ? (
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile collapsible drawer */}
+      {mobileOpen && (
+        <nav className="md:hidden border-t border-hp-border bg-hp-surface px-4 py-3 space-y-1">
+          <NavLink to="/blog" className={mobileLinkClass}>Blog</NavLink>
+          <NavLink to="/projects" className={mobileLinkClass}>Projects</NavLink>
+          <div className="pl-3 pb-1 space-y-0.5 border-l border-hp-border/70 ml-3">
+            {PROJECT_LINKS.map(({ to, label }) => (
+              <Link
+                key={to}
+                to={to}
+                className="block px-3 py-1.5 text-xs text-hp-muted hover:text-hp-text rounded transition-colors"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+          {TOP_LINKS.filter(l => l.to !== '/blog').map(({ to, label }) => (
+            <NavLink key={to} to={to} className={mobileLinkClass}>{label}</NavLink>
+          ))}
+        </nav>
+      )}
     </header>
   )
 }

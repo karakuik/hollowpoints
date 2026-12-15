@@ -20,6 +20,7 @@ const VisitorMap = lazy(() => import('./pages/VisitorMap'))
 const WowHub = lazy(() => import('./pages/wow/WowHub'))
 const ProfessionTracker = lazy(() => import('./pages/wow/ProfessionTracker'))
 const FirstBlood = lazy(() => import('./pages/FirstBlood'))
+const FirstBloodWrapped = lazy(() => import('./pages/FirstBloodWrapped'))
 
 export default function App() {
   return (
@@ -39,6 +40,9 @@ export default function App() {
       <Route path="/about"       element={<About />} />
       <Route path="/first-blood" element={<Suspense fallback={null}><FirstBlood /></Suspense>} />
       <Route path="/first-blood/player/:gameName" element={<Suspense fallback={null}><FirstBlood /></Suspense>} />
+      <Route path="/first-blood/wrapped/2026" element={<Suspense fallback={null}><FirstBloodWrapped view="hub" /></Suspense>} />
+      <Route path="/first-blood/wrapped/2026/squad" element={<Suspense fallback={null}><FirstBloodWrapped view="squad" /></Suspense>} />
+      <Route path="/first-blood/wrapped/2026/player/:gameName" element={<Suspense fallback={null}><FirstBloodWrapped view="player" /></Suspense>} />
       <Route path="*"            element={<NotFound />} />
     </Routes>
   )
