@@ -11,7 +11,7 @@ import {
   downloadSquadWrappedCard,
 } from '../lib/wrappedShareCard'
 
-const FALLBACK_LOCK_MS = Date.parse('2026-12-20T23:59:59.999-08:00')
+const FALLBACK_LOCK_MS = Date.parse('2026-12-15T15:00:00-08:00')
 
 function CountUp({ value, decimals = 0, prefix = '', suffix = '', duration = 680 }) {
   const target = Number(value)
@@ -54,7 +54,7 @@ function useLockCountdown(lockAtMs = FALLBACK_LOCK_MS) {
   }, [])
   const remaining = lockAtMs - now
   if (remaining <= 0) {
-    return { locked: true, label: '2026 Final Archive · Locked Dec 20' }
+    return { locked: true, label: '2026 Final Archive · Locked Dec 15' }
   }
   const totalMinutes = Math.floor(remaining / 60_000)
   const days = Math.floor(totalMinutes / (60 * 24))
@@ -64,7 +64,7 @@ function useLockCountdown(lockAtMs = FALLBACK_LOCK_MS) {
   if (days > 0) parts.push(`${days}d`)
   if (hours > 0 || days > 0) parts.push(`${hours}h`)
   parts.push(`${mins}m`)
-  return { locked: false, label: `Live Preview · Locks in ${parts.join(' ')} (Dec 20 PT)` }
+  return { locked: false, label: `Live Preview · Locks in ${parts.join(' ')} (Dec 15 · 3 PM PT)` }
 }
 
 const championKey = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -1576,7 +1576,7 @@ export default function FirstBloodWrapped({ view = 'hub' }) {
 
   const lockBadge = view === 'hub'
     ? countdown.label
-    : (activeData?.locked || countdown.locked ? '2026 Archive · Locked Dec 20' : 'Live Preview · Locks Dec 20')
+    : (activeData?.locked || countdown.locked ? '2026 Archive · Locked Dec 15' : 'Live Preview · Locks Dec 15 · 3 PM PT')
 
   // Story deck mode (player or squad)
   if ((view === 'player' || view === 'squad') && activeData && !overviewMode) {
@@ -1664,7 +1664,7 @@ export default function FirstBloodWrapped({ view = 'hub' }) {
             <>
               <h1 className="text-3xl font-black">No 2026 matches found</h1>
               <p className="text-hp-muted">
-                We couldn't find any recorded ARAM: Mayhem games in 2026 (through Dec 20) for{' '}
+                We couldn't find any recorded ARAM: Mayhem games in 2026 (through Dec 15) for{' '}
                 <b>{view === 'player' ? `${decodedName}#${queryTag}` : 'this server'}</b>.
               </p>
             </>
@@ -1704,7 +1704,7 @@ export default function FirstBloodWrapped({ view = 'hub' }) {
         </h1>
         <p className="text-hp-muted mt-4 max-w-2xl">
           A Spotify-style tap-through recap of your 2026 ARAM: Mayhem chaos — first bloods, fastest throws,
-          cursed duos, biggest recurring squads, and Discord-ready receipts. Final numbers lock Dec 20 at 11:59 PM PT.
+          cursed duos, biggest recurring squads, and Discord-ready receipts. Final numbers lock Dec 15 at 3:00 PM PT.
         </p>
       </div>
 

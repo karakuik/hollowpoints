@@ -72,22 +72,22 @@ function makeMatch(id, {
   }
 }
 
-test('enforces 2026 Jan 1 through Dec 20 11:59 PM PT lock-in window', () => {
-  assert.equal(isLocked(Date.parse('2026-12-14T22:00:00-08:00')), false)
+test('enforces 2026 Jan 1 through Dec 15 3:00 PM PT lock-in window', () => {
+  assert.equal(isLocked(Date.parse('2026-12-15T14:59:00-08:00')), false)
   assert.equal(isLocked(WRAPPED_LOCK_MS), true)
-  assert.equal(isLocked(Date.parse('2026-12-21T00:00:00-08:00')), true)
+  assert.equal(isLocked(Date.parse('2026-12-15T15:01:00-08:00')), true)
 
   const matches = [
     makeMatch(1, { createdAt: WRAPPED_START_MS - 1000 }),
-    makeMatch(2, { createdAt: Date.parse('2026-12-20T23:59:00-08:00') }),
-    makeMatch(3, { createdAt: Date.parse('2026-12-21T00:01:00-08:00') }),
+    makeMatch(2, { createdAt: Date.parse('2026-12-15T14:55:00-08:00') }),
+    makeMatch(3, { createdAt: Date.parse('2026-12-15T15:05:00-08:00') }),
   ]
 
-  const wrapped = buildPlayerWrapped(matches, 'Eriseths#NA1', { nowMs: Date.parse('2026-12-14T22:00:00-08:00') })
+  const wrapped = buildPlayerWrapped(matches, 'Eriseths#NA1', { nowMs: Date.parse('2026-12-15T14:59:00-08:00') })
   assert.equal(wrapped.locked, false)
   assert.equal(wrapped.volume.games, 1)
 
-  const lockedWrapped = buildPlayerWrapped(matches, 'Eriseths#NA1', { nowMs: Date.parse('2026-12-21T09:00:00-08:00') })
+  const lockedWrapped = buildPlayerWrapped(matches, 'Eriseths#NA1', { nowMs: Date.parse('2026-12-15T15:05:00-08:00') })
   assert.equal(lockedWrapped.locked, true)
   assert.equal(lockedWrapped.volume.games, 1)
 })

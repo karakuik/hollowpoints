@@ -14,7 +14,7 @@ const MAX_MATCHES = 5000
 const CACHE_MAX_ENTRIES = 120
 const PRE_LOCK_TTL_MS = 2 * 60 * 1000
 
-// Warm-instance response cache (2 min pre-lock; permanent after Dec 20 lock-in).
+// Warm-instance response cache (2 min pre-lock; permanent after Dec 15 3 PM PT lock-in).
 const responseCache = new Map()
 
 const WRAPPED_SELECT = [

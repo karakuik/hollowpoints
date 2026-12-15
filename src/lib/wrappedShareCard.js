@@ -223,7 +223,7 @@ function renderPlayerWrappedCanvas(data) {
   // Footer
   ctx.fillStyle = '#6b7280'
   ctx.font = '600 22px Inter, system-ui, sans-serif'
-  ctx.fillText(data.locked ? '2026 FINAL ARCHIVE · LOCKED DEC 20' : `LIVE PREVIEW · LOCKS ${data.lockLabel.toUpperCase()}`, 64, h - 56)
+  ctx.fillText(data.locked ? '2026 FINAL ARCHIVE · LOCKED DEC 15' : `LIVE PREVIEW · LOCKS ${data.lockLabel.toUpperCase()}`, 64, h - 56)
 
   ctx.fillStyle = '#9ca3af'
   ctx.textAlign = 'right'
@@ -333,7 +333,7 @@ function renderSquadWrappedCanvas(data) {
 
   ctx.fillStyle = '#6b7280'
   ctx.font = '600 22px Inter, system-ui, sans-serif'
-  ctx.fillText(data.locked ? '2026 FINAL ARCHIVE · LOCKED DEC 20' : `LIVE PREVIEW · LOCKS ${data.lockLabel.toUpperCase()}`, 64, h - 56)
+  ctx.fillText(data.locked ? '2026 FINAL ARCHIVE · LOCKED DEC 15' : `LIVE PREVIEW · LOCKS ${data.lockLabel.toUpperCase()}`, 64, h - 56)
 
   ctx.fillStyle = '#9ca3af'
   ctx.textAlign = 'right'
