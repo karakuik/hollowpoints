@@ -1,0 +1,269 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+const AUTO_ADVANCE_MS = 8500
+
+const BACKGROUNDS = {
+  crimson: 'from-rose-950 via-[#16070d] to-[#09090f]',
+  red: 'from-red-950 via-[#1a0808] to-[#09090f]',
+  emerald: 'from-emerald-950 via-[#071813] to-[#09090f]',
+  fuchsia: 'from-fuchsia-950 via-[#1a0822] to-[#09090f]',
+  violet: 'from-violet-950 via-[#120a24] to-[#09090f]',
+  amber: 'from-amber-950 via-[#1c1206] to-[#09090f]',
+  cyan: 'from-cyan-950 via-[#071820] to-[#09090f]',
+  orange: 'from-orange-950 via-[#1c0d06] to-[#09090f]',
+}
+
+const GLOWS = {
+  crimson: 'bg-rose-500/20',
+  red: 'bg-red-500/20',
+  emerald: 'bg-emerald-400/20',
+  fuchsia: 'bg-fuchsia-500/20',
+  violet: 'bg-violet-500/20',
+  amber: 'bg-amber-400/20',
+  cyan: 'bg-cyan-400/20',
+  orange: 'bg-orange-500/20',
+}
+
+export default function WrappedDeck({
+  slides,
+  headerLabel,
+  lockBadge,
+  onExit,
+  onToggleOverview,
+  overviewMode = false,
+}) {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const touchStartX = useRef(null)
+
+  const total = slides.length
+  const safeIndex = Math.min(index, Math.max(0, total - 1))
+  const current = slides[safeIndex]
+
+  const goNext = useCallback(() => {
+    setIndex(i => (i < total - 1 ? i + 1 : i))
+    setProgress(0)
+  }, [total])
+
+  const goPrev = useCallback(() => {
+    setIndex(i => (i > 0 ? i - 1 : 0))
+    setProgress(0)
+  }, [])
+
+  const jumpTo = useCallback(target => {
+    setIndex(Math.max(0, Math.min(total - 1, target)))
+    setProgress(0)
+  }, [total])
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (overviewMode) return
+    const onKey = e => {
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return
+      if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault()
+        goNext()
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        goPrev()
+      } else if (e.key === ' ') {
+        e.preventDefault()
+        setPaused(p => !p)
+      } else if (e.key === 'Escape' && onExit) {
+        onExit()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [goNext, goPrev, onExit, overviewMode])
+
+  // Auto-advance timer (stops on final share slide or when paused)
+  useEffect(() => {
+    if (overviewMode || paused || safeIndex >= total - 1) {
+      setProgress(safeIndex >= total - 1 ? 100 : p => p)
+      return
+    }
+    setProgress(0)
+    const start = performance.now()
+    let rafId
+    const tick = now => {
+      const elapsed = now - start
+      const pct = Math.min(100, (elapsed / AUTO_ADVANCE_MS) * 100)
+      setProgress(pct)
+      if (elapsed >= AUTO_ADVANCE_MS) {
+        setIndex(i => (i < total - 1 ? i + 1 : i))
+      } else {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [safeIndex, paused, total, overviewMode])
+
+  if (!current) return null
+
+  const theme = current.theme || 'crimson'
+  const bgGradient = BACKGROUNDS[theme] || BACKGROUNDS.crimson
+  const glowColor = GLOWS[theme] || GLOWS.crimson
+
+  const handleSurfaceClick = e => {
+    // Ignore clicks on interactive buttons/links inside the slide
+    if (e.target.closest('button, a, input, select, [data-no-advance]')) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const relX = (e.clientX - rect.left) / rect.width
+    if (relX < 0.3) goPrev()
+    else goNext()
+  }
+
+  const handleTouchStart = e => {
+    touchStartX.current = e.touches[0]?.clientX ?? null
+  }
+
+  const handleTouchEnd = e => {
+    if (touchStartX.current == null) return
+    const delta = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current
+    touchStartX.current = null
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) goNext()
+      else goPrev()
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex flex-col bg-[#09090f] text-white select-none overflow-hidden"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      {/* Dynamic story backdrop */}
+      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${bgGradient} transition-colors duration-700`} />
+      <div className={`pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full blur-3xl ${glowColor} transition-colors duration-700 wrapped-orb`} />
+      <div className={`pointer-events-none absolute -bottom-32 -left-24 h-[26rem] w-[26rem] rounded-full blur-3xl ${glowColor} opacity-60 transition-colors duration-700 wrapped-orb-alt`} />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)', backgroundSize: '28px 28px' }}
+      />
+
+      {/* Top progress bars & header controls */}
+      <header className="relative z-20 mx-auto w-full max-w-3xl px-4 pt-4 sm:px-6 sm:pt-5">
+        <div className="flex gap-1.5" role="tablist" aria-label="Story slides">
+          {slides.map((slide, i) => {
+            const fill = i < safeIndex ? 100 : i === safeIndex ? progress : 0
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={i === safeIndex}
+                aria-label={`Slide ${i + 1}: ${slide.shortLabel || slide.id}`}
+                onClick={() => jumpTo(i)}
+                className="h-1.5 flex-1 rounded-full bg-white/20 overflow-hidden cursor-pointer hover:bg-white/30 transition-colors"
+              >
+                <span
+                  className="block h-full rounded-full bg-white transition-[width] duration-75"
+                  style={{ width: `${fill}%` }}
+                />
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-bold tracking-wider uppercase text-white/90 truncate">{headerLabel}</span>
+            {lockBadge && (
+              <span className="hidden sm:inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white/80 shrink-0">
+                {lockBadge}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setPaused(p => !p)}
+              className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90 hover:bg-white/20 transition-colors"
+              title="Pause or resume auto-advance (Space)"
+            >
+              {paused ? 'Resume' : 'Pause'}
+            </button>
+            {onToggleOverview && (
+              <button
+                type="button"
+                onClick={onToggleOverview}
+                className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90 hover:bg-white/20 transition-colors"
+              >
+                All Cards
+              </button>
+            )}
+            {onExit && (
+              <button
+                type="button"
+                onClick={onExit}
+                className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90 hover:bg-white/20 transition-colors"
+                aria-label="Exit Wrapped"
+              >
+                Exit
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Main story stage */}
+      <main
+        onClick={handleSurfaceClick}
+        className="relative z-10 flex-1 overflow-y-auto px-4 py-6 sm:px-6 flex flex-col"
+      >
+        <div
+          key={current.id}
+          className="mx-auto w-full max-w-2xl my-auto"
+        >
+          {current.render()}
+        </div>
+      </main>
+
+      {/* Bottom navigation bar */}
+      <footer className="relative z-20 mx-auto w-full max-w-3xl px-4 pb-5 pt-2 sm:px-6 flex flex-col gap-2">
+        {safeIndex === 0 && (
+          <div className="text-center text-[11px] font-medium text-white/50 wrapped-rise-3">
+            Tap left / right or use <span className="font-bold text-white/75">← →</span> keys · <span className="font-bold text-white/75">Space</span> to pause
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={goPrev}
+            disabled={safeIndex === 0}
+            className="rounded-lg border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold tracking-wide uppercase hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          >
+            ← Back
+          </button>
+
+          <span className="text-[11px] font-semibold tracking-widest uppercase text-white/55">
+            {safeIndex + 1} / {total} · {current.shortLabel}
+          </span>
+
+          {safeIndex < total - 1 ? (
+            <button
+              type="button"
+              onClick={goNext}
+              className="rounded-lg bg-white text-black px-5 py-2 text-xs font-extrabold tracking-wide uppercase hover:bg-white/90 transition-colors"
+            >
+              Next →
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => jumpTo(0)}
+              className="rounded-lg border border-white/25 bg-white/15 px-4 py-2 text-xs font-bold tracking-wide uppercase hover:bg-white/25 transition-colors"
+            >
+              Replay ↺
+            </button>
+          )}
+        </div>
+      </footer>
+    </div>
+  )
+}

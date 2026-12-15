@@ -79,3 +79,101 @@ revoke all on public.first_blood_matches, public.first_blood_uploaders,
   from anon, authenticated;
 revoke execute on function public.first_blood_take_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.first_blood_take_rate_limit(text, integer, integer) to service_role;
+
+-- Compact match projection for 2026 Wrapped (strips verbose item/spell tooltip metadata
+-- inside Postgres so multi-thousand-match squad recaps stay fast under Netlify timeouts).
+create or replace function public.first_blood_wrapped_matches(
+  p_start_ms bigint,
+  p_end_ms bigint,
+  p_identity text default null,
+  p_limit integer default 500,
+  p_offset integer default 0
+) returns table (
+  match_id text,
+  game_created_at bigint,
+  first_blood jsonb,
+  game_time numeric,
+  win boolean,
+  winning_team text,
+  participants jsonb
+)
+language sql
+security definer
+set search_path = public
+as $$
+  select
+    m.match_id,
+    m.game_created_at,
+    m.match_data->'firstBlood' as first_blood,
+    case
+      when (m.match_data->'liveData'->>'gameTime') ~ '^[0-9]+(\.[0-9]+)?$'
+        then (m.match_data->'liveData'->>'gameTime')::numeric
+      else null
+    end as game_time,
+    case
+      when jsonb_typeof(m.match_data->'win') = 'boolean'
+        then (m.match_data->>'win')::boolean
+      else null
+    end as win,
+    m.match_data->>'winningTeam' as winning_team,
+    coalesce(
+      (
+        select jsonb_agg(
+          jsonb_build_object(
+            'name', p->'name',
+            'hasRiotId', p->'hasRiotId',
+            'champion', p->'champion',
+            'team', p->'team',
+            'won', p->'won',
+            'gotFirstBlood', p->'gotFirstBlood',
+            'wasFirstDeath', p->'wasFirstDeath',
+            'kills', p->'kills',
+            'pentakills', p->'pentakills',
+            'scores', case
+              when jsonb_typeof(p->'scores') = 'object' then jsonb_build_object(
+                'kills', p->'scores'->'kills',
+                'deaths', p->'scores'->'deaths',
+                'assists', p->'scores'->'assists'
+              )
+              else null
+            end,
+            'augments', p->'augments',
+            'items', case
+              when jsonb_typeof(p->'items') = 'array' then coalesce(
+                (
+                  select jsonb_agg(
+                    jsonb_build_object(
+                      'itemID', it->'itemID',
+                      'displayName', it->'displayName'
+                    )
+                  )
+                  from jsonb_array_elements(p->'items') it
+                ),
+                '[]'::jsonb
+              )
+              else null
+            end,
+            'summonerSpells', case
+              when jsonb_typeof(p->'summonerSpells') = 'object' then jsonb_build_object(
+                'summonerSpellOne', jsonb_build_object('displayName', p->'summonerSpells'->'summonerSpellOne'->'displayName'),
+                'summonerSpellTwo', jsonb_build_object('displayName', p->'summonerSpells'->'summonerSpellTwo'->'displayName')
+              )
+              else null
+            end
+          )
+        )
+        from jsonb_array_elements(coalesce(m.match_data->'participants', '[]'::jsonb)) p
+      ),
+      '[]'::jsonb
+    ) as participants
+  from public.first_blood_matches m
+  where m.game_created_at >= p_start_ms
+    and m.game_created_at <= p_end_ms
+    and (p_identity is null or m.participant_ids @> array[p_identity])
+  order by m.game_created_at desc
+  limit least(greatest(coalesce(p_limit, 500), 1), 1000)
+  offset greatest(coalesce(p_offset, 0), 0);
+$$;
+
+revoke execute on function public.first_blood_wrapped_matches(bigint, bigint, text, integer, integer) from public, anon, authenticated;
+grant execute on function public.first_blood_wrapped_matches(bigint, bigint, text, integer, integer) to service_role;
