@@ -648,7 +648,7 @@ function buildPlayerSlides(data, { onCopyLink, copied, onCopyImage, imageStatus 
             <p className="text-xs font-extrabold tracking-[0.24em] uppercase text-emerald-300">STACK LIFE · WHO YOU RAN WITH</p>
             <h2 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight leading-tight">
               {hasHungTwink
-                ? <>Izzy he <span className="text-emerald-300">squaded up?</span></>
+                ? <>Izzy <span className="text-emerald-300">squaded up?</span></>
                 : big
                   ? <>Your biggest squad was a <span className="text-emerald-300">{big.size}-stack.</span></>
                   : <>You found your crew.</>}

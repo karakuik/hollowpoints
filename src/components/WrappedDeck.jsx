@@ -112,7 +112,7 @@ export default function WrappedDeck({
     if (e.target.closest('button, a, input, select, [data-no-advance]')) return
     const rect = e.currentTarget.getBoundingClientRect()
     const relX = (e.clientX - rect.left) / rect.width
-    if (relX < 0.3) goPrev()
+    if (relX < 0.5) goPrev()
     else goNext()
   }
 
@@ -146,7 +146,7 @@ export default function WrappedDeck({
       />
 
       {/* Top progress bars & header controls */}
-      <header className="relative z-20 mx-auto w-full max-w-3xl px-4 pt-4 sm:px-6 sm:pt-5">
+      <header className="relative z-20 mx-auto w-full max-w-3xl px-4 pt-3 sm:px-6 sm:pt-4 shrink-0">
         <div className="flex gap-1.5" role="tablist" aria-label="Story slides">
           {slides.map((slide, i) => {
             const fill = i < safeIndex ? 100 : i === safeIndex ? progress : 0
@@ -158,12 +158,14 @@ export default function WrappedDeck({
                 aria-selected={i === safeIndex}
                 aria-label={`Slide ${i + 1}: ${slide.shortLabel || slide.id}`}
                 onClick={() => jumpTo(i)}
-                className="h-1.5 flex-1 rounded-full bg-white/20 overflow-hidden cursor-pointer hover:bg-white/30 transition-colors"
+                className="flex-1 py-2 -my-1 cursor-pointer group focus:outline-none"
               >
-                <span
-                  className="block h-full rounded-full bg-white transition-[width] duration-75"
-                  style={{ width: `${fill}%` }}
-                />
+                <span className="block h-1.5 w-full rounded-full bg-white/20 overflow-hidden group-hover:bg-white/35 transition-colors">
+                  <span
+                    className="block h-full rounded-full bg-white transition-[width] duration-75"
+                    style={{ width: `${fill}%` }}
+                  />
+                </span>
               </button>
             )
           })}
@@ -211,6 +213,26 @@ export default function WrappedDeck({
         </div>
       </header>
 
+      {/* Desktop side navigation buttons for unmistakable click targets */}
+      <button
+        type="button"
+        onClick={goPrev}
+        disabled={safeIndex === 0}
+        aria-label="Previous slide"
+        className="hidden lg:grid place-items-center fixed left-5 top-1/2 -translate-y-1/2 z-30 h-12 w-12 rounded-full border border-white/15 bg-white/10 text-white text-xl font-bold hover:bg-white/20 disabled:opacity-20 disabled:cursor-not-allowed transition-colors cursor-pointer"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        onClick={goNext}
+        disabled={safeIndex >= total - 1}
+        aria-label="Next slide"
+        className="hidden lg:grid place-items-center fixed right-5 top-1/2 -translate-y-1/2 z-30 h-12 w-12 rounded-full border border-white/15 bg-white/10 text-white text-xl font-bold hover:bg-white/20 disabled:opacity-20 disabled:cursor-not-allowed transition-colors cursor-pointer"
+      >
+        ›
+      </button>
+
       {/* Main story stage */}
       <main
         onClick={handleSurfaceClick}
@@ -225,39 +247,42 @@ export default function WrappedDeck({
       </main>
 
       {/* Bottom navigation bar */}
-      <footer className="relative z-20 mx-auto w-full max-w-3xl px-4 pb-5 pt-2 sm:px-6 flex flex-col gap-2">
-        {safeIndex === 0 && (
-          <div className="text-center text-[11px] font-medium text-white/50 wrapped-rise-3">
-            Tap left / right or use <span className="font-bold text-white/75">← →</span> keys · <span className="font-bold text-white/75">Space</span> to pause
-          </div>
-        )}
+      <footer className="relative z-30 mx-auto w-full max-w-3xl px-4 pb-5 pt-2 sm:px-6 flex flex-col gap-2 shrink-0">
+        <div
+          aria-hidden={safeIndex !== 0}
+          className={`text-center text-[11px] font-medium text-white/50 transition-opacity duration-300 ${
+            safeIndex === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          Tap left / right or use <span className="font-bold text-white/75">← →</span> keys · <span className="font-bold text-white/75">Space</span> to pause
+        </div>
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={goPrev}
+            onClick={e => { e.stopPropagation(); goPrev() }}
             disabled={safeIndex === 0}
-            className="rounded-lg border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold tracking-wide uppercase hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="min-h-[44px] min-w-[104px] rounded-xl border border-white/15 bg-white/10 px-5 py-2.5 text-xs font-bold tracking-wide uppercase hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             ← Back
           </button>
 
-          <span className="text-[11px] font-semibold tracking-widest uppercase text-white/55">
+          <span className="text-[11px] font-semibold tracking-widest uppercase text-white/55 text-center">
             {safeIndex + 1} / {total} · {current.shortLabel}
           </span>
 
           {safeIndex < total - 1 ? (
             <button
               type="button"
-              onClick={goNext}
-              className="rounded-lg bg-white text-black px-5 py-2 text-xs font-extrabold tracking-wide uppercase hover:bg-white/90 transition-colors"
+              onClick={e => { e.stopPropagation(); goNext() }}
+              className="min-h-[44px] min-w-[104px] rounded-xl bg-white text-black px-5 py-2.5 text-xs font-extrabold tracking-wide uppercase hover:bg-white/90 transition-colors cursor-pointer"
             >
               Next →
             </button>
           ) : (
             <button
               type="button"
-              onClick={() => jumpTo(0)}
-              className="rounded-lg border border-white/25 bg-white/15 px-4 py-2 text-xs font-bold tracking-wide uppercase hover:bg-white/25 transition-colors"
+              onClick={e => { e.stopPropagation(); jumpTo(0) }}
+              className="min-h-[44px] min-w-[104px] rounded-xl border border-white/25 bg-white/15 px-5 py-2.5 text-xs font-bold tracking-wide uppercase hover:bg-white/25 transition-colors cursor-pointer"
             >
               Replay ↺
             </button>
