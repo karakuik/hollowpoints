@@ -27,6 +27,12 @@ const projects = [
     to: '/wow',
     tags: ['React', 'Tool', 'WoW'],
   },
+  {
+    name: 'Zomboid Crafting',
+    description: 'Every craftable and buildable thing in Project Zomboid Build 42, sorted by the skill level that unlocks it. Click one for its full crafting tree: ingredients, substitutes, tools, and how to learn the recipe.',
+    to: '/zomboid',
+    tags: ['React', 'Tool', 'Project Zomboid'],
+  },
 ]
 
 export default function Projects() {
