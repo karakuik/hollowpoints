@@ -21,6 +21,8 @@ const WowHub = lazy(() => import('./pages/wow/WowHub'))
 const ProfessionTracker = lazy(() => import('./pages/wow/ProfessionTracker'))
 const FirstBlood = lazy(() => import('./pages/FirstBlood'))
 const FirstBloodWrapped = lazy(() => import('./pages/FirstBloodWrapped'))
+// 800 KB of recipe data, fetched by the page itself.
+const Zomboid = lazy(() => import('./pages/pz/Zomboid'))
 
 export default function App() {
   return (
@@ -43,6 +45,8 @@ export default function App() {
       <Route path="/first-blood/wrapped/2026" element={<Suspense fallback={null}><FirstBloodWrapped view="hub" /></Suspense>} />
       <Route path="/first-blood/wrapped/2026/squad" element={<Suspense fallback={null}><FirstBloodWrapped view="squad" /></Suspense>} />
       <Route path="/first-blood/wrapped/2026/player/:gameName" element={<Suspense fallback={null}><FirstBloodWrapped view="player" /></Suspense>} />
+      <Route path="/zomboid"     element={<Suspense fallback={null}><Zomboid /></Suspense>} />
+      <Route path="/zomboid/:tab" element={<Suspense fallback={null}><Zomboid /></Suspense>} />
       <Route path="*"            element={<NotFound />} />
     </Routes>
   )
